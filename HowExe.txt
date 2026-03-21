@@ -1,0 +1,68 @@
+1. Launch Anaconda Prompt
+2. cd C:\Work\pyexcel-master
+3. Run jupyter notebook in Anaconda Prompt
+   (base) C:\Work\pyexcel-master>jupyter notebook
+
+dict_data = {'Year': [2017, 2017, 2018, 2018, 2019, 2019],
+              'Branch': ['Korea', 'USA', 'Korea', 'USA', 'Korea','USA'],
+              'Customer Count': [200, np.nan, 250, 450, 300, 500]} # Dictionary data
+
+# df = pd.DataFrame(dict_data) # Create DataFrame from dictionary data
+df = pd.DataFrame(dict_data, index=Year, columns=columns_data)
+df
+
+[Chapter 7: Page 338]
+import pandas as pd
+import numpy as np
+from pathlib import Path
+import xlwings as xw
+
+input_folder = 'C:/myPyExcel/data/ch07/sales_data/input'
+raw_data_dir = Path(input_folder)
+excel_files = raw_data_dir.glob('First_half_product_sales_volume_*')
+
+total_df2 = pd.DataFrame()  # Create an empty DataFrame
+
+for excel_file in excel_files:
+    # Get data from each Excel file
+    wb = xw.Book(excel_file) # Open existing Excel file (excel_file)
+    sht = wb.sheets['Sheet1'] # Specify worksheet
+    
+    # Read table data from cell address 'A1' as pandas DataFrame data
+    df = sht.range('A1').options(pd.DataFrame,   
+                                 expand='table', 
+                                 index=False).value  
+    wb.close() # Close workbook object
+    
+    # Concatenate vertically. Increment index sequentially.
+    total_df2 = total_df2.append(df, ignore_index=True)
+
+total_df2 # Output the consolidated DataFrame data
+
+----->
+import pandas as pd
+import numpy as np
+from pathlib import Path
+import xlwings as xw
+
+input_folder = 'C:/myPyExcel/data/ch07/sales_data/input'
+raw_data_dir = Path(input_folder)
+excel_files = raw_data_dir.glob('First_half_product_sales_volume_*')
+
+total_df2 = pd.DataFrame()  # Create an empty DataFrame
+
+for excel_file in excel_files:
+    # Get data from each Excel file
+    wb = xw.Book(excel_file) # Open existing Excel file (excel_file)
+    sht = wb.sheets['Sheet1'] # Specify worksheet
+    
+    # Read table data from cell address 'A1' as pandas DataFrame data
+    df = sht.range('A1').options(pd.DataFrame,   
+                                 expand='table', 
+                                 index=False).value  
+    wb.close() # Close workbook object
+    
+    # Concatenate vertically. Increment index sequentially.
+    total_df2 = total_df2.append(df, ignore_index=True)
+
+total_df2 # Output the consolidated DataFrame data
